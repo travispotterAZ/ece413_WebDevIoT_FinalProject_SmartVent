@@ -107,7 +107,7 @@ A `202` means the command was published, not carried out. The dashboard shows th
 ```
 firmware/node/       nRF52840 sketch
 firmware/gateway/    ESP32-S3 sketch and secrets.example.h
-lambda/              Lambda functions
+lambda/              Lambda functions: devices/, get-readings/, send-command/ (one index.mjs each)
 web/                 HTML, CSS, JavaScript
 docs/                WEB_PLAN.md, AWS_DEPLOYMENT.md
 README.md

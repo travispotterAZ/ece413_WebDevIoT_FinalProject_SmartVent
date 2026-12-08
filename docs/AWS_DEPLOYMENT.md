@@ -50,14 +50,14 @@ Test by publishing a sample status to `smartvent/R1/status` in the MQTT test cli
 
 1. Create a user pool with email sign-in and email verification.
 2. Create an app client for a single-page app, with **no client secret** and SRP sign-in enabled.
-3. Record the user pool ID and app client ID.
+3. Record the user pool ID and app client ID. Built: pool `SmartVentUsers` (`us-east-2_eot9JPYUh`), app client `SmartVentWeb` (`7e3hepmet3q7ten8ft4sel12i7`). These IDs are not secret; the web app needs them in `config.js`.
 
 ## 5. Lambda (Node.js 26.x)
 
 | Function | Routes | Permissions | Environment variables |
 |---|---|---|---|
 | `SmartVentDevices` | `POST /devices`, `GET /devices` | PutItem on devices table, Query on its index | `DEVICES_TABLE` |
-| `SmartVentGetReadings` | `GET /readings/{node}` | GetItem on devices, Query on readings | `DEVICES_TABLE`, `TABLE_NAME` |
+| `SmartVentGetReadings` | `GET /readings/{node}` | GetItem on devices, Query on readings | `DEVICES_TABLE`, `READINGS_TABLE` |
 | `SmartVentSendCommand` | `POST /commands/{node}`, `PUT /devices/{node}/settings` | GetItem and UpdateItem on devices, `iot:Publish` on `topic/smartvent/*/command` | `DEVICES_TABLE`, `AWS_IOT_DATA_ENDPOINT` |
 
 Every function must:
@@ -112,7 +112,7 @@ Run `ssh -i key.pem ubuntu@ELASTIC_IP "mkdir -p /tmp/web"` before the first copy
 
 ## Verify
 
-- [ ] Test status messages appear in DynamoDB
+- [x] Test status messages appear in DynamoDB
 - [ ] API returns `401` without a token
 - [ ] API returns `403` for another user's node
 - [ ] A command appears in the MQTT test client on the right node's topic
