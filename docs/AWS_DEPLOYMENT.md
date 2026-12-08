@@ -77,10 +77,10 @@ The lecture's Program Codes 8 and 10 are a starting point, but they need the own
    - Audience: the app client ID
 3. Attach the authorizer to **all five routes**.
 4. Configure CORS:
-   - Origin: `http://ELASTIC_IP`
+   - Origin: `http://ELASTIC_IP` (add once EC2 exists). Local testing origins already allowed: `http://localhost:5500`, `http://127.0.0.1:5500`, `http://localhost:8080`
    - Methods: `GET, POST, PUT, OPTIONS`
    - Headers: `authorization, content-type`
-5. Confirm auto-deploy on the `$default` stage.
+5. Confirm auto-deploy on the `$default` stage. Built: `SmartVentApi`, invoke URL `https://gre3e61g17.execute-api.us-east-2.amazonaws.com`, throttled to 10 requests/s (burst 20).
 
 ## 7. EC2
 
@@ -113,7 +113,7 @@ Run `ssh -i key.pem ubuntu@ELASTIC_IP "mkdir -p /tmp/web"` before the first copy
 ## Verify
 
 - [x] Test status messages appear in DynamoDB
-- [ ] API returns `401` without a token
-- [ ] API returns `403` for another user's node
-- [ ] A command appears in the MQTT test client on the right node's topic
+- [x] API returns `401` without a token
+- [x] API returns `403` for another user's node
+- [x] A command appears in the MQTT test client on the right node's topic
 - [ ] Website loads from another network
