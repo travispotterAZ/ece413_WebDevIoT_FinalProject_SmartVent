@@ -109,6 +109,7 @@ firmware/node/       nRF52840 sketch
 firmware/gateway/    ESP32-S3 sketch and secrets.example.h
 lambda/              Lambda functions: devices/, get-readings/, send-command/ (one index.mjs each)
 web/                 HTML, CSS, JavaScript
+tools/               gateway_simulator.py: stands in for the gateway and both nodes during testing
 docs/                WEB_PLAN.md, AWS_DEPLOYMENT.md
 README.md
 ```

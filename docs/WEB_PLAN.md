@@ -35,7 +35,7 @@ web/
   css/styles.css      All styles, mobile first
   js/config.js        Settings above
   js/auth.js          Cognito wrapper: signUp, confirm, resendCode, signIn, signOut, getIdToken
-  js/api.js           fetch wrapper: adds the token, parses JSON, turns errors into messages
+  js/api.js           fetch wrapper: adds the token, parses JSON, turns errors into messages (ApiError)
   js/nav.js           Shared navigation bar; shows Dashboard and Log out only when signed in
   js/register.js      Register page: sign-up form, then the confirmation-code step
   js/login.js         Login page, including the link to the code step for unconfirmed accounts
@@ -43,7 +43,7 @@ web/
   favicon.svg         Site icon
 ```
 
-Status: layout, navigation, styles, register, login and logout are built and browser-tested (12/8). `index.html`, `dashboard.html` and `references.html` are placeholders; the dashboard already requires login.
+Status (12/8): layout, navigation, register, login, logout and the full dashboard are built and browser-tested against the live API with `tools/gateway_simulator.py` standing in for the hardware. `index.html` and `references.html` are still placeholders.
 
 Every page loads `config.js`, `auth.js` and `nav.js`, and has the same navigation bar: Home, Dashboard, References, then Log in / Register or Log out.
 

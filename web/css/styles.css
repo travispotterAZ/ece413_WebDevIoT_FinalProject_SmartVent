@@ -286,6 +286,216 @@ a {
   margin-top: 1rem;
 }
 
+/* ---------- Dashboard ---------- */
+
+.node-grid {
+  display: grid;
+  grid-template-columns: 1fr; /* one column on phones */
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.node-card {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  min-width: 0; /* lets wide tables scroll inside the card instead of widening it */
+}
+
+.node-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 0.75rem;
+}
+
+.node-name {
+  margin: 0;
+  font-size: 1.25rem;
+  overflow-wrap: anywhere;
+}
+
+.node-id {
+  font-size: 0.85rem;
+  color: var(--color-muted);
+}
+
+.badge {
+  flex-shrink: 0;
+  padding: 0.2rem 0.65rem;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.badge-online {
+  background: var(--color-success-bg);
+  color: var(--color-success);
+}
+
+.badge-offline {
+  background: var(--color-error-bg);
+  color: var(--color-error);
+}
+
+.badge-muted {
+  background: #eceff3;
+  color: var(--color-muted);
+}
+
+.measures {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+}
+
+.measure {
+  display: flex;
+  flex-direction: column;
+  padding: 0.75rem;
+  background: var(--color-bg);
+  border-radius: 8px;
+}
+
+.measure-value {
+  font-size: 1.6rem;
+  font-weight: 700;
+}
+
+.measure-label {
+  font-size: 0.85rem;
+  color: var(--color-muted);
+}
+
+.state-list {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.35rem 1rem;
+  margin: 0;
+}
+
+.state-list dt {
+  color: var(--color-muted);
+}
+
+.state-list dd {
+  margin: 0;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* LED-style vent indicator, matching the node's LED: off, dim or bright. */
+.led {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 1px solid #8a94a3;
+  flex-shrink: 0;
+}
+
+.led-off {
+  background: #d9dde3;
+}
+
+.led-dim {
+  background: #f5c26b;
+}
+
+.led-on {
+  background: #ff9f0a;
+  box-shadow: 0 0 8px 2px rgba(255, 159, 10, 0.7);
+}
+
+.led-unknown {
+  background: transparent;
+  border-style: dashed;
+}
+
+.controls {
+  display: grid;
+  grid-template-columns: 1fr 1fr; /* 2 x 2 buttons on phones */
+  gap: 0.5rem;
+}
+
+/* The button matching the device's reported state. */
+.controls .button[aria-pressed="true"] {
+  background: var(--color-primary);
+  color: #fff;
+}
+
+.threshold-form label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 0.3rem;
+}
+
+.threshold-row {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.threshold-row input {
+  flex: 1;
+  min-width: 0;
+  min-height: var(--tap);
+  padding: 0 0.75rem;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  font: inherit;
+}
+
+.command-status {
+  margin: 0;
+  min-height: 1.5em;
+  font-size: 0.95rem;
+}
+
+.command-status-pending {
+  color: var(--color-muted);
+}
+
+.command-status-ok {
+  color: var(--color-success);
+}
+
+.command-status-error {
+  color: var(--color-error);
+}
+
+.history summary {
+  cursor: pointer;
+  min-height: var(--tap);
+  display: flex;
+  align-items: center;
+  font-weight: 600;
+}
+
+.table-wrap {
+  overflow-x: auto;
+}
+
+.history table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+.history th,
+.history td {
+  text-align: left;
+  padding: 0.4rem 0.5rem;
+  border-bottom: 1px solid var(--color-border);
+  white-space: nowrap;
+}
+
+.add-node-fields {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0 1rem;
+}
+
 /* ---------- Footer ---------- */
 
 .site-footer {
@@ -324,5 +534,18 @@ a {
 
   .form-actions .button {
     width: auto;
+  }
+
+  /* Two node cards side by side on tablets and desktops. */
+  .node-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .controls {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .add-node-fields {
+    grid-template-columns: 1fr 1fr;
   }
 }

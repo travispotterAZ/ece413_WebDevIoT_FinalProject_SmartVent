@@ -17,11 +17,38 @@
 
   <main class="container">
     <h1>Dashboard</h1>
-    <!-- Node cards, controls and the Add node form are planned for Thursday
-         12/10; see docs/WEB_PLAN.md. -->
-    <div class="card">
-      <p id="dashboard-status" class="muted">Checking your login…</p>
+    <p class="muted">Each card shows what the node last reported. Commands take effect when the node confirms them.</p>
+
+    <!-- Shown while the API can't be reached; dashboard.js clears it on success. -->
+    <div id="connection-banner" class="message message-error" role="alert" hidden></div>
+
+    <p id="loading" class="muted">Loading your nodes…</p>
+    <div id="empty-state" class="card" hidden>
+      <h2>No nodes yet</h2>
+      <p class="muted">Add your first node below using the ID set in its firmware, for example R1.</p>
     </div>
+
+    <!-- One card per registered node, built by dashboard.js -->
+    <div id="node-grid" class="node-grid"></div>
+
+    <section class="card add-node">
+      <h2>Add a node</h2>
+      <div id="add-node-message" class="message" role="status" aria-live="polite"></div>
+      <form id="add-node-form" novalidate>
+        <div class="add-node-fields">
+          <div class="form-field">
+            <label for="add-node-id">Node ID</label>
+            <input id="add-node-id" name="node" type="text" maxlength="32" placeholder="R1" required
+                   autocapitalize="characters" autocomplete="off">
+          </div>
+          <div class="form-field">
+            <label for="add-node-name">Name (optional)</label>
+            <input id="add-node-name" name="name" type="text" maxlength="40" placeholder="Bedroom" autocomplete="off">
+          </div>
+        </div>
+        <button class="button" type="submit">Add node</button>
+      </form>
+    </section>
   </main>
 
   <footer class="site-footer">
