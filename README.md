@@ -42,7 +42,7 @@ nRF52840 node R2 --BLE--/        ^                           ^                  
 - 2 nRF52840 sensor nodes
 - 1 ESP32-S3 gateway
 - 2 SHT31 temperature and humidity sensors, one on each node
-- Vent output on each node: TODO (LED or servo)
+- Vent output on each node: an LED that shows the vent state (off = closed, dimmed with PWM = half open, full brightness = open)
 - Breadboard, jumper wires, resistors, USB data cables, power supplies
 
 ## Message format
@@ -77,7 +77,7 @@ Commands (cloud to device):
 |---|---|
 | `{"node":"R1","command":"OPEN"}` | Manual mode, vent open |
 | `{"node":"R1","command":"CLOSE"}` | Manual mode, vent closed |
-| `{"node":"R1","command":"HALF_OPEN"}` | Manual mode, vent half open |
+| `{"node":"R1","command":"HALF_OPEN"}` | Manual mode, vent half open (LED dimmed) |
 | `{"node":"R1","command":"AUTO"}` | Return to automatic control |
 | `{"node":"R1","command":"SET","threshold_c":26.5}` | Change the automatic threshold |
 | `{"node":"R1","command":"PING"}` | Connectivity check |
