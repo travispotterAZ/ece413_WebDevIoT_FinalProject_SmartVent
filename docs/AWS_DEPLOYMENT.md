@@ -1,6 +1,6 @@
 # SmartVent AWS Deployment
 
-Use one Region for everything (lecture uses `us-west-2`). Replace `REGION` and `ACCOUNT_ID` below. Console labels may differ slightly.
+Use one Region for everything: `us-east-2` (Ohio). The account is limited to this Region, so use it wherever the lecture says `us-west-2`. Replace `REGION` and `ACCOUNT_ID` below. Console labels may differ slightly.
 
 ## 1. IoT Core
 

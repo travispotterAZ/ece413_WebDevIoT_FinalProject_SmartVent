@@ -47,15 +47,29 @@ nRF52840 node R2 --BLE--/        ^                           ^                  
 
 ## Message format
 
-Proposed. Both teammates must agree before changing code.
+Final. The AWS IoT policy and rule depend on these exact names, so change both sides together if anything changes.
 
-Topics: `smartvent/{nodeId}/status` and `smartvent/{nodeId}/command`. Node IDs are `R1` and `R2`.
+| Item | Value |
+|---|---|
+| Node IDs | `R1`, `R2` (each node includes its ID in the data it sends over BLE) |
+| Gateway MQTT client ID | `smartvent-gateway` (any other ID is refused by AWS IoT) |
+| Gateway publishes to | `smartvent/R1/status`, `smartvent/R2/status` (one topic per node) |
+| Gateway subscribes to | `smartvent/+/command`, then forwards each command over BLE to the node named in the topic |
+| Status interval | At least every 5 seconds per node. The dashboard marks a node offline after 30 seconds without a status. |
 
-Status (device to cloud):
+Status (device to cloud), JSON:
 
 ```json
 {"node":"R1","temperature_c":28.2,"humidity_pct":44.1,"mode":"AUTO","vent":"OPEN","threshold_c":27.0}
 ```
+
+| Field | Values |
+|---|---|
+| `mode` | `AUTO` or `MANUAL` |
+| `vent` | `OPEN`, `HALF_OPEN` or `CLOSED` |
+| `temperature_c`, `humidity_pct`, `threshold_c` | Numbers, not strings |
+
+The cloud takes the node ID from the topic, not from the payload.
 
 Commands (cloud to device):
 
@@ -68,7 +82,7 @@ Commands (cloud to device):
 | `{"node":"R1","command":"SET","threshold_c":26.5}` | Change the automatic threshold |
 | `{"node":"R1","command":"PING"}` | Connectivity check |
 
-Proposed automatic rule: open when temperature is above the threshold, close when it is more than 0.5 °C below it, otherwise hold.
+Automatic rule: open when temperature is above the threshold, close when it is more than 0.5 °C below it, otherwise hold.
 
 ## API
 
