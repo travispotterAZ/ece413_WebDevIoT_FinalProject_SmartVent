@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Log in | SmartVent</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/amazon-cognito-identity-js@6.3.22/dist/amazon-cognito-identity.min.js"
+          integrity="sha384-SVW/JUAWuaFjpcvT65qqpCfy5aD/6+mTPt046MJYXaNbaI70H1WE4fvhVc0iKOvi"
+          crossorigin="anonymous"></script>
+  <script type="module" src="js/nav.js"></script>
+  <script type="module" src="js/login.js"></script>
+</head>
+<body>
+  <header id="site-nav"></header>
+
+  <main class="container">
+    <div class="card auth-card">
+      <h1>Log in</h1>
+      <div id="login-message" class="message" role="alert" aria-live="polite"></div>
+      <form id="login-form" novalidate>
+        <div class="form-field">
+          <label for="login-email">Email</label>
+          <input id="login-email" name="email" type="email" autocomplete="username" required>
+        </div>
+        <div class="form-field">
+          <label for="login-password">Password</label>
+          <input id="login-password" name="password" type="password" autocomplete="current-password" required>
+        </div>
+        <div class="form-actions">
+          <button class="button" type="submit">Log in</button>
+          <span class="muted">New here? <a href="register.html">Create an account</a></span>
+        </div>
+      </form>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">SmartVent · ECE 413 Final Project, Fall 2026</div>
+  </footer>
+</body>
+</html>

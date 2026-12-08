@@ -37,8 +37,13 @@ web/
   js/auth.js          Cognito wrapper: signUp, confirm, resendCode, signIn, signOut, getIdToken
   js/api.js           fetch wrapper: adds the token, parses JSON, turns errors into messages
   js/nav.js           Shared navigation bar; shows Dashboard and Log out only when signed in
+  js/register.js      Register page: sign-up form, then the confirmation-code step
+  js/login.js         Login page, including the link to the code step for unconfirmed accounts
   js/dashboard.js     Polling, node cards, commands and confirmation
+  favicon.svg         Site icon
 ```
+
+Status: layout, navigation, styles, register, login and logout are built and browser-tested (12/8). `index.html`, `dashboard.html` and `references.html` are placeholders; the dashboard already requires login.
 
 Every page loads `config.js`, `auth.js` and `nav.js`, and has the same navigation bar: Home, Dashboard, References, then Log in / Register or Log out.
 

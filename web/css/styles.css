@@ -1,0 +1,328 @@
+/* SmartVent styles.
+   Mobile first: base rules target phones, and min-width media queries add
+   layout for tablets (768px) and desktops (1024px). */
+
+:root {
+  --color-bg: #f4f6f8;
+  --color-surface: #ffffff;
+  --color-text: #1c2430;
+  --color-muted: #5b6675;
+  --color-border: #d5dbe3;
+  --color-primary: #1f6feb;
+  --color-primary-dark: #1857bd;
+  --color-success: #1a7f37;
+  --color-success-bg: #e6f4ea;
+  --color-error: #b42318;
+  --color-error-bg: #fdecea;
+  --color-warning-bg: #fff4d6;
+  --radius: 10px;
+  --shadow: 0 1px 3px rgba(16, 24, 40, 0.08);
+  --tap: 44px; /* minimum height for anything tapped on a phone */
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--color-text);
+  background: var(--color-bg);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+main {
+  flex: 1;
+  padding: 1.5rem 0 3rem;
+}
+
+.container {
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  /* Left and right only, so it doesn't cancel main's top and bottom padding. */
+  padding-left: 1rem;
+  padding-right: 1rem;
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.2;
+  margin: 0 0 0.75rem;
+}
+
+h1 {
+  font-size: 1.6rem;
+}
+
+a {
+  color: var(--color-primary);
+}
+
+.muted {
+  color: var(--color-muted);
+}
+
+/* ---------- Navigation ---------- */
+
+#site-nav {
+  background: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+  min-height: 60px; /* reserve space so the page doesn't jump when nav.js fills it in */
+}
+
+.nav-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 60px;
+}
+
+.brand {
+  font-weight: 700;
+  font-size: 1.2rem;
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+.nav-toggle {
+  min-height: var(--tap);
+  padding: 0 1rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+  font: inherit;
+  cursor: pointer;
+}
+
+/* Phones: links are hidden until the Menu button opens them. */
+.nav-links {
+  display: none;
+  flex-basis: 100%;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: 0.5rem 0 1rem;
+}
+
+.nav-links.open {
+  display: flex;
+}
+
+.nav-links a:not(.button) {
+  display: flex;
+  align-items: center;
+  min-height: var(--tap);
+  padding: 0 0.5rem;
+  color: var(--color-text);
+  text-decoration: none;
+  border-radius: 6px;
+}
+
+/* :not(.button) keeps the Register button's white text readable on its own page. */
+.nav-links a[aria-current="page"]:not(.button) {
+  font-weight: 700;
+  color: var(--color-primary);
+}
+
+.nav-user {
+  color: var(--color-muted);
+  font-size: 0.9rem;
+  padding: 0 0.5rem;
+  overflow-wrap: anywhere;
+}
+
+/* ---------- Buttons and forms ---------- */
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--tap);
+  padding: 0 1.1rem;
+  border: 1px solid var(--color-primary);
+  border-radius: var(--radius);
+  background: var(--color-primary);
+  color: #fff;
+  font: inherit;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.button:hover {
+  background: var(--color-primary-dark);
+}
+
+.button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.button-secondary {
+  background: var(--color-surface);
+  color: var(--color-primary);
+}
+
+.button-secondary:hover {
+  background: #eef4ff;
+}
+
+.button-link {
+  border: none;
+  background: none;
+  color: var(--color-primary);
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+  min-height: var(--tap);
+  padding: 0;
+}
+
+.card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 1.25rem;
+}
+
+.auth-card {
+  max-width: 420px;
+  margin: 0 auto;
+}
+
+.form-field {
+  margin-bottom: 1rem;
+}
+
+.form-field label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 0.3rem;
+}
+
+.form-field input {
+  width: 100%;
+  min-height: var(--tap);
+  padding: 0 0.75rem;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  font: inherit;
+  background: #fff;
+}
+
+.form-field input:focus {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 1px;
+}
+
+.hint {
+  font-size: 0.85rem;
+  color: var(--color-muted);
+  margin: 0.3rem 0 0;
+}
+
+.form-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-top: 1.25rem;
+}
+
+.form-actions .button {
+  width: 100%;
+}
+
+/* ---------- Messages ---------- */
+
+.message {
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+  margin-bottom: 1rem;
+}
+
+.message:empty,
+.message[hidden] {
+  display: none;
+}
+
+.message-error {
+  background: var(--color-error-bg);
+  color: var(--color-error);
+}
+
+.message-success {
+  background: var(--color-success-bg);
+  color: var(--color-success);
+}
+
+.message-info {
+  background: var(--color-warning-bg);
+  color: var(--color-text);
+}
+
+/* ---------- Home page ---------- */
+
+.hero {
+  padding: 1rem 0 1.5rem;
+}
+
+.hero p {
+  font-size: 1.1rem;
+  max-width: 60ch;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+/* ---------- Footer ---------- */
+
+.site-footer {
+  border-top: 1px solid var(--color-border);
+  background: var(--color-surface);
+  color: var(--color-muted);
+  font-size: 0.9rem;
+  padding: 1rem 0;
+}
+
+/* ---------- Tablet and up ---------- */
+
+@media (min-width: 768px) {
+  h1 {
+    font-size: 2rem;
+  }
+
+  .nav-toggle {
+    display: none;
+  }
+
+  .nav-links,
+  .nav-links.open {
+    display: flex;
+    flex-basis: auto;
+    flex-direction: row;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0;
+  }
+
+  .form-actions {
+    flex-direction: row;
+    align-items: center;
+  }
+
+  .form-actions .button {
+    width: auto;
+  }
+}
