@@ -16,19 +16,88 @@
 
   <main class="container">
     <h1>References</h1>
-    <!-- Placeholder. Firmware libraries, lecture code and AI tool use are
-         added on Friday 12/11; see docs/WEB_PLAN.md. -->
-    <div class="card">
-      <h2>Libraries and APIs</h2>
-      <ul>
-        <li><a href="https://github.com/aws-amplify/amplify-js/tree/main/packages/amazon-cognito-identity-js">amazon-cognito-identity-js</a>: account registration, login and sessions in the browser</li>
-        <li><a href="https://docs.aws.amazon.com/sdk-for-javascript/v3/developer-guide/">AWS SDK for JavaScript v3</a>: DynamoDB and AWS IoT calls in the Lambda functions</li>
-      </ul>
+    <p class="muted">The libraries, services, external code and AI tools used to build SmartVent.</p>
+
+    <div class="ref-sections">
+      <section class="card">
+        <h2>Web application</h2>
+        <ul class="ref-list">
+          <li><a href="https://www.npmjs.com/package/amazon-cognito-identity-js">amazon-cognito-identity-js</a> 6.3.22 (Apache-2.0):
+              account registration, email confirmation, login and session refresh in the browser.</li>
+          <li><a href="https://www.jsdelivr.com/package/npm/amazon-cognito-identity-js">jsDelivr</a>:
+              CDN that serves the library above, checked with a Subresource Integrity hash.</li>
+          <li>Everything else (pages, styles, dashboard logic) is plain HTML, CSS and JavaScript written for this project, with no framework.</li>
+        </ul>
+      </section>
+
+      <section class="card">
+        <h2>Cloud backend</h2>
+        <ul class="ref-list">
+          <li><a href="https://github.com/aws/aws-sdk-js-v3">AWS SDK for JavaScript v3</a>:
+              <code>@aws-sdk/client-dynamodb</code>, <code>@aws-sdk/lib-dynamodb</code> and
+              <code>@aws-sdk/client-iot-data-plane</code>, used by the Lambda functions.</li>
+          <li><a href="https://docs.aws.amazon.com/iot/latest/developerguide/what-is-aws-iot.html">AWS IoT Core</a>
+              and its <a href="https://docs.aws.amazon.com/iot/latest/developerguide/iot-sql-reference.html">SQL rules reference</a>:
+              MQTT broker and the rule that stores readings.</li>
+          <li><a href="https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Introduction.html">Amazon DynamoDB</a>:
+              readings and device registrations.</li>
+          <li><a href="https://docs.aws.amazon.com/lambda/latest/dg/welcome.html">AWS Lambda</a> (Node.js 26.x):
+              the API's backend functions.</li>
+          <li><a href="https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-jwt-authorizer.html">Amazon API Gateway HTTP APIs with JWT authorizers</a>:
+              the HTTPS API and its login check.</li>
+          <li><a href="https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools.html">Amazon Cognito user pools</a>:
+              user accounts and login tokens.</li>
+          <li><a href="https://docs.aws.amazon.com/ec2/">Amazon EC2</a> with <a href="https://nginx.org/">nginx</a>: hosts this website.</li>
+          <li><a href="https://www.amazontrust.com/repository/">Amazon Root CA 1</a>: trusted certificate the gateway uses to verify AWS IoT Core.</li>
+        </ul>
+      </section>
+
+      <section class="card">
+        <h2>Firmware</h2>
+        <!-- TODO (teammate): list the libraries used in the node and gateway
+             firmware, with links. For example the BLE stack, the SHT31 driver,
+             and the MQTT/TLS client on the ESP32-S3. -->
+        <ul class="ref-list">
+          <li class="todo">To be added: libraries used in the nRF52840 node and ESP32-S3 gateway firmware.</li>
+        </ul>
+      </section>
+
+      <section class="card">
+        <h2>Testing tools</h2>
+        <ul class="ref-list">
+          <li><a href="https://github.com/eclipse-paho/paho.mqtt.python">Eclipse Paho MQTT Python client</a>:
+              used by <code>tools/gateway_simulator.py</code>, which stands in for the gateway and both nodes during testing.</li>
+          <li><a href="https://playwright.dev/python/">Playwright for Python</a>: automated browser tests of the website.</li>
+          <li><a href="https://docs.aws.amazon.com/cli/">AWS CLI</a>: creating and testing the AWS resources.</li>
+          <li><a href="https://docs.astral.sh/uv/">uv</a>: runs the Python tools with their dependencies.</li>
+        </ul>
+      </section>
+
+      <section class="card">
+        <h2>Course material</h2>
+        <ul class="ref-list">
+          <li>ECE 413/513 Web Development and IoT lecture notes, 11/23/2026 (Team Activity 14: AWS IoT Core, certificates,
+              MQTT) and 11/30/2026 (Team Activity 15: DynamoDB, IoT rules, Lambda, API Gateway, EC2). The table design,
+              IoT rule, and readings and command Lambda functions started from this material and were extended with
+              per-node topics, ownership checks and validation.</li>
+          <li><a href="https://github.com/prismlabarizona/ECE_415-513_Project_Template">ECE 413/513 project repository template</a>.</li>
+        </ul>
+      </section>
+
+      <section class="card">
+        <h2>AI tools</h2>
+        <ul class="ref-list">
+          <li><a href="https://claude.com/claude-code">Claude Code</a> (Anthropic, Claude Opus 5.5): used to plan the project,
+              create and test the AWS resources, write the Lambda functions, this website and the gateway simulator,
+              write automated tests, and draft documentation. The generated code was tested against the live AWS system.</li>
+          <!-- TODO (teammate): add any AI tools used for the firmware and how. -->
+        </ul>
+      </section>
     </div>
   </main>
 
   <footer class="site-footer">
-    <div class="container">SmartVent · ECE 413 Final Project, Fall 2026</div>
+    <div class="container">SmartVent · ECE 413 Final Project, Fall 2026 · <a href="references.html">References</a></div>
   </footer>
 </body>
 </html>

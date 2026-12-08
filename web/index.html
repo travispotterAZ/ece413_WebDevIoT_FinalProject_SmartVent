@@ -15,22 +15,218 @@
   <header id="site-nav"></header>
 
   <main class="container">
-    <!-- Placeholder. The full project and team page (sensors, outputs,
-         automatic rule, architecture diagram, team contributions) is planned
-         for Friday 12/11; see docs/WEB_PLAN.md. -->
+    <!-- Project and team page: the application, hardware, automatic
+         control, how the parts connect, and who built what. -->
     <section class="hero">
       <h1>SmartVent</h1>
-      <p>SmartVent monitors temperature and humidity in two rooms and opens or closes each room's vent,
-         automatically from a temperature threshold or manually from this website.</p>
+      <p>SmartVent keeps rooms comfortable by opening and closing each room's vent on its own.
+         Every room has a small wireless sensor node that measures temperature and humidity
+         and controls the vent automatically. From this website you can watch every room,
+         change how warm a room may get before its vent opens, or take manual control.</p>
       <div class="hero-actions">
         <a class="button" href="dashboard.html">Go to dashboard</a>
         <a class="button button-secondary" href="register.html">Create an account</a>
       </div>
     </section>
+
+    <section class="section">
+      <h2>What it does</h2>
+      <div class="feature-grid">
+        <div class="card">
+          <h3>Senses</h3>
+          <p>Each room has an <strong>SHT31</strong> temperature and humidity sensor, read by an
+             <strong>nRF52840</strong> board every few seconds. SmartVent uses two nodes,
+             <strong>R1</strong> and <strong>R2</strong>, one per room.</p>
+        </div>
+        <div class="card">
+          <h3>Controls automatically</h3>
+          <p>Each node opens its vent when the room is warmer than its threshold (27&nbsp;°C to start)
+             and closes it once the room is 0.5&nbsp;°C below the threshold. Between the two it
+             holds its position, so the vent doesn't flutter around the set point.</p>
+        </div>
+        <div class="card">
+          <h3>Shows its state</h3>
+          <p>An <strong>LED</strong> on each node shows its vent: off when closed, dimmed when half
+             open and fully lit when open. The dashboard shows the same state, as reported by the node.</p>
+        </div>
+        <div class="card">
+          <h3>Lets you take over</h3>
+          <p>Logged-in users can open, half open or close a vent by hand, return it to automatic
+             control, or change its threshold. A command only appears as done once the node
+             confirms it.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>How it connects</h2>
+      <p class="muted">Each part of the system and how data and commands move between them.</p>
+      <div class="card diagram-card">
+        <p class="diagram-hint muted">Swipe sideways to see the whole diagram.</p>
+        <div class="diagram-wrap">
+          <svg class="diagram" viewBox="0 0 940 520" role="img" aria-labelledby="diagram-title diagram-desc">
+            <title id="diagram-title">SmartVent architecture</title>
+            <desc id="diagram-desc">Two nRF52840 sensor nodes connect over Bluetooth Low Energy to an ESP32-S3 gateway,
+              which connects to AWS IoT Core using MQTT over TLS. An IoT rule stores readings in DynamoDB.
+              Lambda functions read DynamoDB and publish commands back through IoT Core. The browser loads the
+              website from EC2, logs in with Amazon Cognito, and calls API Gateway over HTTPS, which runs the
+              Lambda functions.</desc>
+            <defs>
+              <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                <path d="M0,0 L10,5 L0,10 z" fill="#5b6675"/>
+              </marker>
+            </defs>
+
+            <!-- Arrows (drawn first so boxes sit on top) -->
+            <g class="dg-line" marker-end="url(#arrow)" marker-start="url(#arrow)">
+              <line x1="192" y1="85" x2="258" y2="132"/>
+              <line x1="192" y1="215" x2="258" y2="168"/>
+              <line x1="422" y1="150" x2="488" y2="150"/>
+              <line x1="820" y1="183" x2="820" y2="97"/>
+              <line x1="820" y1="328" x2="820" y2="262"/>
+              <line x1="652" y1="365" x2="718" y2="365"/>
+              <line x1="428" y1="365" x2="468" y2="365"/>
+            </g>
+            <g class="dg-line" marker-end="url(#arrow)">
+              <line x1="652" y1="130" x2="718" y2="70"/>
+              <line x1="718" y1="215" x2="654" y2="168"/>
+              <line x1="560" y1="448" x2="560" y2="402"/>
+            </g>
+
+            <!-- Arrow labels -->
+            <g class="dg-label">
+              <text x="232" y="96">BLE</text>
+              <text x="232" y="210">BLE</text>
+              <text x="455" y="98" text-anchor="middle">MQTT / TLS</text>
+              <text x="694" y="124" text-anchor="middle">IoT rule</text>
+              <text x="642" y="212">commands</text>
+              <text x="828" y="145">query</text>
+              <text x="828" y="300">invoke</text>
+              <text x="685" y="355" text-anchor="middle">HTTPS</text>
+              <text x="448" y="355" text-anchor="middle">login</text>
+              <text x="568" y="430">web pages</text>
+            </g>
+
+            <!-- Hardware -->
+            <g class="dg-box dg-device">
+              <rect x="20" y="40" width="172" height="86" rx="10"/>
+              <text x="106" y="70" class="dg-title">Node R1</text>
+              <text x="106" y="92">nRF52840 + SHT31</text>
+              <text x="106" y="111">vent LED</text>
+
+              <rect x="20" y="172" width="172" height="86" rx="10"/>
+              <text x="106" y="202" class="dg-title">Node R2</text>
+              <text x="106" y="224">nRF52840 + SHT31</text>
+              <text x="106" y="243">vent LED</text>
+
+              <rect x="258" y="108" width="164" height="84" rx="10"/>
+              <text x="340" y="140" class="dg-title">Gateway</text>
+              <text x="340" y="162">ESP32-S3</text>
+              <text x="340" y="180">BLE ⇄ Wi-Fi</text>
+            </g>
+
+            <!-- AWS -->
+            <g class="dg-box dg-aws">
+              <rect x="488" y="108" width="164" height="84" rx="10"/>
+              <text x="570" y="142" class="dg-title">AWS IoT Core</text>
+              <text x="570" y="164">MQTT broker</text>
+
+              <rect x="718" y="20" width="204" height="77" rx="10"/>
+              <text x="820" y="50" class="dg-title">DynamoDB</text>
+              <text x="820" y="72">readings · devices</text>
+
+              <rect x="718" y="183" width="204" height="79" rx="10"/>
+              <text x="820" y="214" class="dg-title">AWS Lambda</text>
+              <text x="820" y="236">devices · readings · commands</text>
+
+              <rect x="718" y="328" width="204" height="74" rx="10"/>
+              <text x="820" y="358" class="dg-title">API Gateway</text>
+              <text x="820" y="380">HTTPS API, login check</text>
+
+              <rect x="248" y="328" width="180" height="74" rx="10"/>
+              <text x="338" y="358" class="dg-title">Amazon Cognito</text>
+              <text x="338" y="380">accounts and login</text>
+
+              <rect x="470" y="448" width="180" height="62" rx="10"/>
+              <text x="560" y="474" class="dg-title">Amazon EC2</text>
+              <text x="560" y="494">nginx web server</text>
+            </g>
+
+            <!-- User -->
+            <g class="dg-box dg-web">
+              <rect x="470" y="328" width="182" height="74" rx="10"/>
+              <text x="561" y="358" class="dg-title">Your browser</text>
+              <text x="561" y="380">SmartVent dashboard</text>
+            </g>
+
+            <!-- Legend -->
+            <g class="dg-legend">
+              <rect x="20" y="440" width="14" height="14" rx="3" class="dg-device-swatch"/>
+              <text x="42" y="452">Hardware</text>
+              <rect x="20" y="464" width="14" height="14" rx="3" class="dg-aws-swatch"/>
+              <text x="42" y="476">AWS cloud</text>
+              <rect x="20" y="488" width="14" height="14" rx="3" class="dg-web-swatch"/>
+              <text x="42" y="500">Web app</text>
+            </g>
+          </svg>
+        </div>
+      </div>
+
+      <div class="flow-grid">
+        <div class="card">
+          <h3>How a reading reaches the dashboard</h3>
+          <ol>
+            <li>A node reads its SHT31 and sends the reading, its node ID, mode and vent state to the gateway over BLE.</li>
+            <li>The gateway publishes it as JSON to the node's own MQTT topic, <code>smartvent/R1/status</code>, over TLS.</li>
+            <li>An AWS IoT rule stores each message in DynamoDB, taking the node ID from the topic.</li>
+            <li>The dashboard asks API Gateway for the latest readings every few seconds. A Lambda function checks that the node belongs to you, then reads them from DynamoDB.</li>
+          </ol>
+        </div>
+        <div class="card">
+          <h3>How a command reaches the right node</h3>
+          <ol>
+            <li>You press a button. The browser sends the command to API Gateway with your login token.</li>
+            <li>API Gateway rejects the request unless the token is valid. A Lambda function checks that the node is yours and that the command is allowed.</li>
+            <li>Lambda publishes the command to that node's own topic, <code>smartvent/R1/command</code>, in AWS IoT Core.</li>
+            <li>The gateway receives it and forwards it over BLE only to the node named in the topic, so a command for R1 never reaches R2.</li>
+            <li>The node acts, reports its new state, and the dashboard shows the command as confirmed.</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Team</h2>
+      <div class="team-grid">
+        <div class="card">
+          <h3>Travis Potter</h3>
+          <p class="muted">Cloud backend and web application</p>
+          <ul>
+            <li>AWS IoT Core setup: gateway Thing, certificate and access policy</li>
+            <li>DynamoDB tables and the IoT rule that stores readings</li>
+            <li>Lambda functions for devices, readings and commands, with ownership checks</li>
+            <li>API Gateway routes and Amazon Cognito login</li>
+            <li>This website: accounts, dashboard and controls</li>
+            <li>Gateway simulator and end-to-end testing; EC2 deployment</li>
+          </ul>
+        </div>
+        <div class="card">
+          <!-- TODO: replace with the teammate's full name and confirm the list below. -->
+          <h3>Teammate name (to be added)</h3>
+          <p class="muted">Hardware and firmware</p>
+          <ul>
+            <li>Sensor and LED wiring for both nodes</li>
+            <li>nRF52840 node firmware: SHT31 readings, automatic vent control, command handling</li>
+            <li>ESP32-S3 gateway firmware: BLE link to both nodes, Wi-Fi, MQTT over TLS, command routing</li>
+            <li>Reconnection after BLE, Wi-Fi or MQTT drops</li>
+          </ul>
+        </div>
+      </div>
+    </section>
   </main>
 
   <footer class="site-footer">
-    <div class="container">SmartVent · ECE 413 Final Project, Fall 2026</div>
+    <div class="container">SmartVent · ECE 413 Final Project, Fall 2026 · <a href="references.html">References</a></div>
   </footer>
 </body>
 </html>

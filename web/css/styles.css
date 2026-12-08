@@ -286,6 +286,143 @@ a {
   margin-top: 1rem;
 }
 
+/* ---------- Home and references pages ---------- */
+
+.section {
+  margin-top: 2rem;
+}
+
+.section > h2 {
+  font-size: 1.4rem;
+}
+
+.card h3 {
+  font-size: 1.1rem;
+}
+
+.card p:last-child,
+.card ul:last-child,
+.card ol:last-child {
+  margin-bottom: 0;
+}
+
+.feature-grid,
+.flow-grid,
+.team-grid,
+.ref-sections {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+
+.flow-grid {
+  margin-top: 1rem;
+}
+
+.flow-grid ol,
+.team-grid ul,
+.ref-list {
+  padding-left: 1.25rem;
+}
+
+.flow-grid li,
+.team-grid li,
+.ref-list li {
+  margin-bottom: 0.4rem;
+}
+
+code {
+  font-family: ui-monospace, "Cascadia Code", Consolas, monospace;
+  font-size: 0.9em;
+  background: var(--color-bg);
+  padding: 0.05rem 0.3rem;
+  border-radius: 4px;
+  overflow-wrap: anywhere;
+}
+
+/* Placeholder text still to be filled in by the team. */
+.todo {
+  color: var(--color-muted);
+  font-style: italic;
+}
+
+/* Architecture diagram: scales down with the screen, but on narrow phones it
+   keeps a readable minimum width and scrolls sideways inside its card. */
+.diagram-card {
+  padding: 0.75rem;
+}
+
+.diagram-wrap {
+  overflow-x: auto;
+}
+
+/* Only shown when the diagram is wider than the screen. */
+.diagram-hint {
+  font-size: 0.85rem;
+  margin: 0 0 0.5rem;
+}
+
+@media (min-width: 660px) {
+  .diagram-hint {
+    display: none;
+  }
+}
+
+.diagram {
+  display: block;
+  width: 100%;
+  min-width: 620px;
+  height: auto;
+}
+
+.dg-box rect {
+  stroke-width: 1.5;
+}
+
+.dg-box text {
+  text-anchor: middle;
+  font-size: 13px;
+  fill: var(--color-text);
+}
+
+.dg-box .dg-title {
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.dg-device rect,
+.dg-device-swatch {
+  fill: #e9f5ec;
+  stroke: #1a7f37;
+}
+
+.dg-aws rect,
+.dg-aws-swatch {
+  fill: #fff4e5;
+  stroke: #c26a00;
+}
+
+.dg-web rect,
+.dg-web-swatch {
+  fill: #eaf1ff;
+  stroke: var(--color-primary);
+}
+
+.dg-line line {
+  stroke: #5b6675;
+  stroke-width: 2;
+}
+
+.dg-label text,
+.dg-legend text {
+  font-size: 12px;
+  fill: var(--color-muted);
+}
+
+.dg-legend rect {
+  stroke-width: 1.5;
+}
+
 /* ---------- Dashboard ---------- */
 
 .node-grid {
@@ -547,5 +684,20 @@ a {
 
   .add-node-fields {
     grid-template-columns: 1fr 1fr;
+  }
+
+  .feature-grid,
+  .flow-grid,
+  .team-grid,
+  .ref-sections {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* ---------- Desktop ---------- */
+
+@media (min-width: 1024px) {
+  .feature-grid {
+    grid-template-columns: repeat(4, 1fr);
   }
 }
