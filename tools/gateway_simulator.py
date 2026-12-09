@@ -43,7 +43,7 @@ class SimulatedNode:
         self.humidity = random.uniform(35, 50)
         self.mode = "AUTO"
         self.vent = "CLOSED"
-        self.threshold = 27.0
+        self.threshold = 25.0  # matches node.ino and the cloud default
         self.apply_automatic_rule()
 
     def step(self):
