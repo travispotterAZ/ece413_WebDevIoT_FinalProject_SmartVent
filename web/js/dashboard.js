@@ -27,14 +27,18 @@ const LABELS = {
 
 // The control buttons, and what the device must report to confirm each one.
 // State buttons are highlighted when the device reports that state; isAction
-// buttons are not. PING is an action: the node flashes its LED and
-// reports at once, so any newer reading confirms it.
+// buttons are not. PING is an action: the node flashes its LED and reports,
+// but a report doesn't prove the flash happened (nodes report every 2 s
+// anyway), so its message only says the node is online. See doneText.
 const COMMANDS = [
   { command: "OPEN", label: "Open", confirmed: (r) => r.mode === "MANUAL" && r.vent === "OPEN" },
   { command: "HALF_OPEN", label: "Half open", confirmed: (r) => r.mode === "MANUAL" && r.vent === "HALF_OPEN" },
   { command: "CLOSE", label: "Close", confirmed: (r) => r.mode === "MANUAL" && r.vent === "CLOSED" },
   { command: "AUTO", label: "Auto", confirmed: (r) => r.mode === "AUTO" },
-  { command: "PING", label: "Ping (flash LED)", confirmed: () => true, isAction: true },
+  {
+    command: "PING", label: "Ping (flash LED)", confirmed: () => true, isAction: true,
+    doneText: (time) => `sent; node online (reported at ${time}). Check that its LED flashed three times.`,
+  },
 ];
 
 const grid = document.getElementById("node-grid");
@@ -283,11 +287,12 @@ function setCommandStatus(node, text, type) {
 // Starts tracking a command. "since" is the recorded_at of the newest reading
 // already shown; only a reading newer than that can confirm the command. Both
 // times come from AWS, so the browser's clock doesn't affect this check.
-function startPending(node, label, confirmed) {
+function startPending(node, label, confirmed, doneText) {
   const n = nodes.get(node);
   n.pending = {
     label,
     confirmed,
+    doneText: doneText ?? ((time) => `confirmed by device at ${time}.`),
     since: n.readings[0]?.recorded_at ?? 0,
     startedAt: performance.now(), // elapsed time only, for the timeout
   };
@@ -305,7 +310,7 @@ function checkPending(node) {
   if (match) {
     n.pending = null;
     setControlsBusy(node, false);
-    setCommandStatus(node, `${p.label}: confirmed by device at ${formatTime(match.recorded_at)}.`, "ok");
+    setCommandStatus(node, `${p.label}: ${p.doneText(formatTime(match.recorded_at))}`, "ok");
   } else if (performance.now() - p.startedAt > CONFIRM_TIMEOUT_MS) {
     n.pending = null;
     setControlsBusy(node, false);
@@ -314,8 +319,8 @@ function checkPending(node) {
 }
 
 async function onCommand(node, command) {
-  const { label, confirmed } = COMMANDS.find((c) => c.command === command);
-  startPending(node, label, confirmed);
+  const { label, confirmed, doneText } = COMMANDS.find((c) => c.command === command);
+  startPending(node, label, confirmed, doneText);
   const n = nodes.get(node);
   n.pending.sending = true;
   try {
