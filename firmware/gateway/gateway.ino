@@ -1,4 +1,5 @@
 #include <Arduino.h>
+#include <ArduinoOTA.h>
 #include <BLEDevice.h>
 #include <BLEScan.h>
 #include <WiFi.h>
@@ -8,6 +9,10 @@
 #include <math.h>
 #include <time.h>
 #include "secrets.h"  // Course Program Code 5, in this sketch's folder.
+
+#ifndef OTA_PASSWORD
+#error "Add #define OTA_PASSWORD \"...\" to secrets.h (see secrets.example.h)."
+#endif
 
 const BLEUUID SERVICE_UUID("6E400001-B5A3-F393-E0A9-E50E24DCCA9E");
 const BLEUUID RX_UUID("6E400002-B5A3-F393-E0A9-E50E24DCCA9E");
@@ -37,6 +42,7 @@ WiFiClientSecure tls;
 PubSubClient mqtt(tls);
 uint32_t lastWifiAttempt, lastMqttAttempt;
 bool hadWifi = false;
+bool otaStarted = false;
 
 // Notification callbacks run on the BLE stack task. Transfer readings by
 // value; only the Arduino loop touches MQTT and only the BLE worker writes GATT.
@@ -154,6 +160,19 @@ void onCommand(char *topic, uint8_t *payload, unsigned int length) {
   else if (xQueueSend(commands, &cmd, 0) != pdTRUE) Serial.println("Command queue full.");
 }
 
+// Wireless uploads from the Arduino IDE (Tools > Port > smartvent-gateway).
+// Started once the gateway has an IP address; needs the laptop on the same Wi-Fi.
+void startOta() {
+  ArduinoOTA.setHostname("smartvent-gateway");
+  ArduinoOTA.setPassword(OTA_PASSWORD);
+  ArduinoOTA.onStart([] { Serial.println("OTA update starting."); });
+  ArduinoOTA.onEnd([] { Serial.println("OTA update done; restarting."); });
+  ArduinoOTA.onError([](ota_error_t error) { Serial.printf("OTA update failed: %u\n", error); });
+  ArduinoOTA.begin();
+  otaStarted = true;
+  Serial.println("OTA ready: smartvent-gateway");
+}
+
 void serviceCloud() {
   if (WiFi.status() != WL_CONNECTED) {
     if (hadWifi) {
@@ -170,6 +189,7 @@ void serviceCloud() {
   }
   if (!hadWifi) {
     Serial.print("Wi-Fi IP: "); Serial.println(WiFi.localIP());
+    if (!otaStarted) startOta();
     configTime(0, 0, "pool.ntp.org", "time.cloudflare.com");
     Serial.println("Waiting for network time before AWS TLS.");
     hadWifi = true;
@@ -244,6 +264,7 @@ void setup() {
 }
 
 void loop() {
+  if (otaStarted) ArduinoOTA.handle();
   serviceCloud();
   sendReadings();
   delay(5);
