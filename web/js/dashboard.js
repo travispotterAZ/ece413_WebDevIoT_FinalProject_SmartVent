@@ -241,9 +241,10 @@ function renderNode(node) {
       : `Saved ${formatNumber(n.savedThreshold, "°C")}`;
   }
   el.thresholdValue.textContent = thresholdText;
-  // Fill the input once, without overwriting what the user is typing.
+  // Fill the input once, without overwriting what the user is typing. Prefer
+  // the threshold the device reports, since that is the one in effect.
   if (el.input.value === "" && document.activeElement !== el.input) {
-    const value = n.savedThreshold ?? reported;
+    const value = reported ?? n.savedThreshold;
     if (typeof value === "number") el.input.value = value;
   }
 
