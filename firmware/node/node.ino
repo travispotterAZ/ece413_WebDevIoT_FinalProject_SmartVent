@@ -23,6 +23,7 @@ const uint32_t PING_STEP_MS = 200;
 const uint32_t PING_STEPS = 6;
 bool pinging = false;
 uint32_t pingStart;
+uint32_t pingStepShown;  // last step written to the LED, so each step is written once
 
 BLEUart bleuart;
 
@@ -122,6 +123,7 @@ void handleCommand(char *line) {
   } else if (strcmp(cmd, "PING") == 0) {
     pinging = true;  // flash without blocking; see updatePing()
     pingStart = millis();
+    pingStepShown = PING_STEPS;  // no step shown yet
   } else {
     return;
   }
@@ -132,15 +134,22 @@ void handleCommand(char *line) {
 
 // Flash the LED for a PING, then restore the vent's normal brightness.
 // Runs every loop so sampling, BLE and commands keep working while it flashes.
+// The LED is written only when the step changes: each analogWrite restarts
+// the nRF52's hardware PWM, so writing it every loop (every ~5 ms) is avoided.
 void updatePing() {
   if (!pinging) return;
   const uint32_t step = (millis() - pingStart) / PING_STEP_MS;
   if (step >= PING_STEPS) {
     pinging = false;
+    Serial.println("Ping done");
     driveLed();
     return;
   }
-  analogWrite(LED_PIN, step % 2 == 0 ? 255 : 0);
+  if (step == pingStepShown) return;
+  pingStepShown = step;
+  const bool on = (step % 2 == 0);
+  analogWrite(LED_PIN, on ? 255 : 0);
+  Serial.println(on ? "Ping flash: LED on" : "Ping flash: LED off");
 }
 
 void pollCommands() {
