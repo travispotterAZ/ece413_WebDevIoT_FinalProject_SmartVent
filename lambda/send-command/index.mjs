@@ -39,7 +39,7 @@ const NODE_ID_PATTERN = /^[A-Za-z0-9_-]{1,32}$/;
 // Commands a user may send through POST /commands/{node}:
 //   OPEN, CLOSE, HALF_OPEN  switch the node to manual mode and set the vent
 //   AUTO                    return to sensor-based (automatic) control
-//   PING                    ask the node to report its status
+//   PING                    flash the node's LED three times and report status
 // SET is not listed here; it is only sent by the settings route, which
 // validates the threshold and saves it first.
 const ALLOWED_COMMANDS = new Set(["OPEN", "CLOSE", "HALF_OPEN", "AUTO", "PING"]);

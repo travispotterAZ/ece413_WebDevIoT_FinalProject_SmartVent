@@ -556,6 +556,11 @@ code {
   gap: 0.5rem;
 }
 
+/* Ping is an action, not a vent state: give it its own full-width row. */
+.controls .button-action {
+  grid-column: 1 / -1;
+}
+
 /* The button matching the device's reported state. */
 .controls .button[aria-pressed="true"] {
   background: var(--color-primary);
