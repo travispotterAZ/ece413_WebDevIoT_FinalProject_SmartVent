@@ -21,7 +21,3 @@ static const char AWS_PRIVATE_KEY[] = R"PEM(-----BEGIN RSA PRIVATE KEY-----
 PASTE CONTENTS OF THE PRIVATE KEY (private.pem.key) HERE
 -----END RSA PRIVATE KEY-----
 )PEM";
-
-// Password the Arduino IDE asks for when uploading over Wi-Fi (OTA).
-// Pick your own; anyone on the same Wi-Fi who knows it can replace the firmware.
-#define OTA_PASSWORD "CHANGE_ME"

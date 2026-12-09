@@ -104,6 +104,8 @@ void reportStatus() {
 void handleCommand(char *line) {
   if (strncmp(line, NODE_ID, 2) != 0 || line[2] != ' ') return;
   const char *cmd = line + 3;
+  Serial.print("Command received: ");  // shows each command in the Serial Monitor
+  Serial.println(cmd);
   if (strcmp(cmd, "AUTO") == 0) {
     automatic = true;
   } else if (strncmp(cmd, "SET ", 4) == 0) {
