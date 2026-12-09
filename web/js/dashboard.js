@@ -26,11 +26,15 @@ const LABELS = {
 };
 
 // The control buttons, and what the device must report to confirm each one.
+// State buttons are highlighted when the device reports that state; isAction
+// buttons are not. PING is an action: the node flashes its LED and
+// reports at once, so any newer reading confirms it.
 const COMMANDS = [
   { command: "OPEN", label: "Open", confirmed: (r) => r.mode === "MANUAL" && r.vent === "OPEN" },
   { command: "HALF_OPEN", label: "Half open", confirmed: (r) => r.mode === "MANUAL" && r.vent === "HALF_OPEN" },
   { command: "CLOSE", label: "Close", confirmed: (r) => r.mode === "MANUAL" && r.vent === "CLOSED" },
   { command: "AUTO", label: "Auto", confirmed: (r) => r.mode === "AUTO" },
+  { command: "PING", label: "Ping (flash LED)", confirmed: () => true, isAction: true },
 ];
 
 const grid = document.getElementById("node-grid");
@@ -126,8 +130,8 @@ function buildCard(node) {
 
   // Vent control buttons
   const controls = make("div", "controls");
-  const buttons = COMMANDS.map(({ command, label }) => {
-    const button = make("button", "button button-secondary", label);
+  const buttons = COMMANDS.map(({ command, label, isAction }) => {
+    const button = make("button", isAction ? "button button-secondary button-action" : "button button-secondary", label);
     button.type = "button";
     button.dataset.command = command;
     button.addEventListener("click", () => onCommand(node, command));
@@ -217,8 +221,9 @@ function renderNode(node) {
 
     // Highlight the button that matches the device's reported state.
     for (const button of el.buttons) {
-      const match = COMMANDS.find((c) => c.command === button.dataset.command).confirmed(latest);
-      button.setAttribute("aria-pressed", String(match));
+      const spec = COMMANDS.find((c) => c.command === button.dataset.command);
+      if (spec.isAction) continue;
+      button.setAttribute("aria-pressed", String(spec.confirmed(latest)));
     }
   }
 

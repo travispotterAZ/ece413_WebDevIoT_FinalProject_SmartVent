@@ -73,7 +73,9 @@ class SimulatedNode:
             self.threshold = float(message["threshold_c"])
             if self.mode == "AUTO":
                 self.apply_automatic_rule()
-        elif command != "PING":
+        elif command == "PING":
+            print(f"[{self.node}] PING: LED flashes three times")
+        else:
             print(f"[{self.node}] ignoring unknown command {message}")
             return False
         return True

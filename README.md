@@ -39,7 +39,7 @@ Tested 2026-12-08 using the AWS IoT console (us-east-2): **MQTT client connectiv
 | R1 `CLOSE` turns the LED off | Pass |
 | R1 `HALF_OPEN` dims the LED | Pass |
 | Payload missing node, command or threshold fields is rejected by the gateway | Pass |
-| R1 `PING` | Received, but its expected response is not defined yet |
+| R1 `PING` | LED flashes three times, then status is reported (firmware updated 12/8, not yet retested) |
 | R1 `AUTO` and `SET` (threshold change) | Not tested |
 | R2 commands reach only R2 | Not tested |
 
@@ -101,7 +101,7 @@ Commands (cloud to device):
 | `{"node":"R1","command":"HALF_OPEN"}` | Manual mode, vent half open (LED dimmed) |
 | `{"node":"R1","command":"AUTO"}` | Return to automatic control |
 | `{"node":"R1","command":"SET","threshold_c":26.5}` | Change the automatic threshold |
-| `{"node":"R1","command":"PING"}` | Connectivity check |
+| `{"node":"R1","command":"PING"}` | Flash the node's LED three times and report status (find the node / connectivity check); mode and vent unchanged |
 
 Automatic rule: open when temperature is above the threshold, close when it is more than 0.5 °C below it, otherwise hold.
 

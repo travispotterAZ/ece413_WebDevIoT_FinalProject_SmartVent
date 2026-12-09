@@ -18,6 +18,11 @@ enum Vent { CLOSED, OPEN, HALF_OPEN };
 Vent vent = CLOSED;
 uint32_t lastSample;
 bool reportDue = false;
+// PING flashes the LED three times: six 200 ms steps alternating on and off.
+const uint32_t PING_STEP_MS = 200;
+const uint32_t PING_STEPS = 6;
+bool pinging = false;
+uint32_t pingStart;
 
 BLEUart bleuart;
 
@@ -68,6 +73,7 @@ void applyAutomaticRule() {
 }
 
 void driveLed() {
+  if (pinging) return;  // updatePing() owns the LED until the flashes finish.
   uint8_t duty = 0;
   if (vent == OPEN) duty = 255;
   if (vent == HALF_OPEN) duty = 64;  // 25% duty gives a visibly dim, steady LED.
@@ -111,12 +117,28 @@ void handleCommand(char *line) {
     if (strcmp(cmd, "OPEN") == 0) vent = OPEN;
     else if (strcmp(cmd, "CLOSE") == 0) vent = CLOSED;
     else vent = HALF_OPEN;
-  } else if (strcmp(cmd, "PING") != 0) {
+  } else if (strcmp(cmd, "PING") == 0) {
+    pinging = true;  // flash without blocking; see updatePing()
+    pingStart = millis();
+  } else {
     return;
   }
   applyAutomaticRule();
   driveLed();
   reportDue = true;
+}
+
+// Flash the LED for a PING, then restore the vent's normal brightness.
+// Runs every loop so sampling, BLE and commands keep working while it flashes.
+void updatePing() {
+  if (!pinging) return;
+  const uint32_t step = (millis() - pingStart) / PING_STEP_MS;
+  if (step >= PING_STEPS) {
+    pinging = false;
+    driveLed();
+    return;
+  }
+  analogWrite(LED_PIN, step % 2 == 0 ? 255 : 0);
 }
 
 void pollCommands() {
@@ -163,6 +185,7 @@ void setup() {
 
 void loop() {
   pollCommands();
+  updatePing();
   if (millis() - lastSample >= 2000) {
     lastSample = millis();
     haveReading = readSHT31(temperatureC, humidity);
