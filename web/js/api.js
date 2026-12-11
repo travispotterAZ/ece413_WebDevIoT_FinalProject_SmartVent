@@ -99,7 +99,7 @@ export function getReadings(node, limit = 10) {
   return request("GET", `/readings/${nodePath(node)}?limit=${limit}`);
 }
 
-// POST /commands/{node}; command is OPEN, CLOSE, HALF_OPEN, AUTO or PING.
+// POST /commands/{node}; command is OPEN, CLOSE, HALF_OPEN, AUTO or PING (flash LED).
 export function sendCommand(node, command) {
   return request("POST", `/commands/${nodePath(node)}`, { command });
 }

@@ -26,11 +26,19 @@ const LABELS = {
 };
 
 // The control buttons, and what the device must report to confirm each one.
+// State buttons are highlighted when the device reports that state; isAction
+// buttons are not. PING is an action: the node flashes its LED and reports,
+// but a report doesn't prove the flash happened (nodes report every 2 s
+// anyway), so its message only says the node is online. See doneText.
 const COMMANDS = [
   { command: "OPEN", label: "Open", confirmed: (r) => r.mode === "MANUAL" && r.vent === "OPEN" },
   { command: "HALF_OPEN", label: "Half open", confirmed: (r) => r.mode === "MANUAL" && r.vent === "HALF_OPEN" },
   { command: "CLOSE", label: "Close", confirmed: (r) => r.mode === "MANUAL" && r.vent === "CLOSED" },
   { command: "AUTO", label: "Auto", confirmed: (r) => r.mode === "AUTO" },
+  {
+    command: "PING", label: "Ping (flash LED)", confirmed: () => true, isAction: true,
+    doneText: (time) => `sent; node online (reported at ${time}). Check that its LED flashed three times.`,
+  },
 ];
 
 const grid = document.getElementById("node-grid");
@@ -126,8 +134,8 @@ function buildCard(node) {
 
   // Vent control buttons
   const controls = make("div", "controls");
-  const buttons = COMMANDS.map(({ command, label }) => {
-    const button = make("button", "button button-secondary", label);
+  const buttons = COMMANDS.map(({ command, label, isAction }) => {
+    const button = make("button", isAction ? "button button-secondary button-action" : "button button-secondary", label);
     button.type = "button";
     button.dataset.command = command;
     button.addEventListener("click", () => onCommand(node, command));
@@ -217,8 +225,9 @@ function renderNode(node) {
 
     // Highlight the button that matches the device's reported state.
     for (const button of el.buttons) {
-      const match = COMMANDS.find((c) => c.command === button.dataset.command).confirmed(latest);
-      button.setAttribute("aria-pressed", String(match));
+      const spec = COMMANDS.find((c) => c.command === button.dataset.command);
+      if (spec.isAction) continue;
+      button.setAttribute("aria-pressed", String(spec.confirmed(latest)));
     }
   }
 
@@ -232,9 +241,10 @@ function renderNode(node) {
       : `Saved ${formatNumber(n.savedThreshold, "°C")}`;
   }
   el.thresholdValue.textContent = thresholdText;
-  // Fill the input once, without overwriting what the user is typing.
+  // Fill the input once, without overwriting what the user is typing. Prefer
+  // the threshold the device reports, since that is the one in effect.
   if (el.input.value === "" && document.activeElement !== el.input) {
-    const value = n.savedThreshold ?? reported;
+    const value = reported ?? n.savedThreshold;
     if (typeof value === "number") el.input.value = value;
   }
 
@@ -278,11 +288,12 @@ function setCommandStatus(node, text, type) {
 // Starts tracking a command. "since" is the recorded_at of the newest reading
 // already shown; only a reading newer than that can confirm the command. Both
 // times come from AWS, so the browser's clock doesn't affect this check.
-function startPending(node, label, confirmed) {
+function startPending(node, label, confirmed, doneText) {
   const n = nodes.get(node);
   n.pending = {
     label,
     confirmed,
+    doneText: doneText ?? ((time) => `confirmed by device at ${time}.`),
     since: n.readings[0]?.recorded_at ?? 0,
     startedAt: performance.now(), // elapsed time only, for the timeout
   };
@@ -300,7 +311,7 @@ function checkPending(node) {
   if (match) {
     n.pending = null;
     setControlsBusy(node, false);
-    setCommandStatus(node, `${p.label}: confirmed by device at ${formatTime(match.recorded_at)}.`, "ok");
+    setCommandStatus(node, `${p.label}: ${p.doneText(formatTime(match.recorded_at))}`, "ok");
   } else if (performance.now() - p.startedAt > CONFIRM_TIMEOUT_MS) {
     n.pending = null;
     setControlsBusy(node, false);
@@ -309,8 +320,8 @@ function checkPending(node) {
 }
 
 async function onCommand(node, command) {
-  const { label, confirmed } = COMMANDS.find((c) => c.command === command);
-  startPending(node, label, confirmed);
+  const { label, confirmed, doneText } = COMMANDS.find((c) => c.command === command);
+  startPending(node, label, confirmed, doneText);
   const n = nodes.get(node);
   n.pending.sending = true;
   try {
