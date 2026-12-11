@@ -8,10 +8,11 @@ SmartVent monitors temperature and humidity in two rooms and opens or closes eac
 
 | Part | Owner | State |
 |---|---|---|
-| Sensor wiring and node firmware | Partner | Done, needs update to the message format below |
-| BLE link, Wi-Fi, command relay | Partner | Works with R1 (see below), R2 not yet tested |
-| AWS backend | Travis Potter | Done: IoT Core, IoT rule, DynamoDB, Lambda, API Gateway, Cognito |
-| Web application | Travis Potter | Done, except teammate sections marked TODO |
+| Sensor wiring and node firmware | Josh Dokken | Done, needs update to the message format below |
+| BLE link, Wi-Fi, command relay | Josh Dokken | Works with R1 (see below), R2 not yet tested |
+| AWS backend | Andrew Kostick | Done: IoT Core, IoT rule, DynamoDB, Lambda |
+| API Gateway and Cognito login | Travis Potter | Done |
+| Web application | Travis Potter | Done, except the firmware libraries on the References page (TODO) |
 | EC2 deployment | Travis Potter | Done: http://16.58.139.138/ |
 
 ## Links
@@ -149,8 +150,9 @@ README.md
 
 | Member | Contribution |
 |---|---|
-| Travis Potter | AWS backend, web application, deployment |
-| TODO: partner name | Sensors, node and gateway firmware |
+| Travis Potter | Web application, API Gateway and Cognito login, gateway simulator and testing, EC2 deployment |
+| Josh Dokken | Sensors, node and gateway firmware |
+| Andrew Kostick | AWS backend: IoT Core, IoT rule, DynamoDB, Lambda |
 
 ## AI tool use
 
