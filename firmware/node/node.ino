@@ -9,7 +9,7 @@ const uint8_t VCC_CONTROL_PIN = 25;  // P0.13: switched sensor power
 const uint8_t SDA_PIN = 11;          // P0.06: pad 006
 const uint8_t SCL_PIN = 12;          // P0.08: pad 008
 const uint8_t LED_PIN = 29;  // Feather nRF52840 Express Arduino index for physical pad 017.
-const char NODE_ID[] = "R1";  // Change to "R2" before flashing the second board.
+const char NODE_ID[] = "R2";  // Change to "R2" before flashing the second board.
 float thresholdC = 25.0f;
 float temperatureC, humidity;
 bool haveReading = false;
