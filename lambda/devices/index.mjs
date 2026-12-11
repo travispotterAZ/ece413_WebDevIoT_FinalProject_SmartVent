@@ -18,7 +18,9 @@ const db = DynamoDBDocumentClient.from(new DynamoDBClient({}));
 const DEVICES_TABLE = process.env.DEVICES_TABLE;
 
 // Threshold a new node starts with until the user changes it (degrees C).
-const DEFAULT_THRESHOLD_C = 27.0;
+// Must match the firmware's starting value (thresholdC in node.ino), since
+// this saved value is not sent to the node when it is added.
+const DEFAULT_THRESHOLD_C = 25.0;
 
 // Node IDs become part of MQTT topics (smartvent/{node}/command), so only
 // letters, digits, "-" and "_" are allowed. This rules out the MQTT wildcards

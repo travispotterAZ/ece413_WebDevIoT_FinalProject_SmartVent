@@ -21,7 +21,7 @@ The AWS backend is built and tested (see [AWS_DEPLOYMENT.md](AWS_DEPLOYMENT.md))
 | User pool ID | `us-east-2_eot9JPYUh` |
 | App client ID | `7e3hepmet3q7ten8ft4sel12i7` |
 
-CORS already allows `http://localhost:5500`, `http://127.0.0.1:5500` and `http://localhost:8080` for local work. Add the EC2 address when the server exists.
+CORS allows the EC2 site `http://16.58.139.138`, plus `http://localhost:5500`, `http://127.0.0.1:5500` and `http://localhost:8080` for local work.
 
 ## Files
 
@@ -141,9 +141,9 @@ The dashboard only ever shows what the device reports. Pressing a button never c
 ## Deployment
 
 1. Develop locally with Live Server (`http://127.0.0.1:5500/web/`).
-2. When the dashboard works, set up EC2 (step 7 in the AWS doc) and copy `web/` to nginx.
-3. Add `http://ELASTIC_IP` to the API's CORS origins.
-4. Test registration and login on EC2 early. The site is plain HTTP, but Cognito and the API are called over HTTPS, so credentials and tokens are not sent in clear text.
+2. Deployed to EC2 (step 7 in the AWS doc): http://16.58.139.138/. Redeploy with `bash tools/deploy_web.sh`.
+3. `http://16.58.139.138` is in the API's CORS origins.
+4. Login, the dashboard and commands were tested on the EC2 site on 12/8. The site is plain HTTP, but Cognito and the API are called over HTTPS, so credentials and tokens are not sent in clear text.
 
 ## Schedule
 

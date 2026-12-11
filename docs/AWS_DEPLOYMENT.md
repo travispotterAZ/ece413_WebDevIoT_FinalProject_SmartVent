@@ -77,38 +77,39 @@ The lecture's Program Codes 8 and 10 are a starting point, but they need the own
    - Audience: the app client ID
 3. Attach the authorizer to **all five routes**.
 4. Configure CORS:
-   - Origin: `http://ELASTIC_IP` (add once EC2 exists). Local testing origins already allowed: `http://localhost:5500`, `http://127.0.0.1:5500`, `http://localhost:8080`
+   - Origins: `http://16.58.139.138` (the EC2 Elastic IP), plus these for local testing: `http://localhost:5500`, `http://127.0.0.1:5500`, `http://localhost:8080`
    - Methods: `GET, POST, PUT, OPTIONS`
    - Headers: `authorization, content-type`
 5. Confirm auto-deploy on the `$default` stage. Built: `SmartVentApi`, invoke URL `https://gre3e61g17.execute-api.us-east-2.amazonaws.com`, throttled to 10 requests/s (burst 20).
 
 ## 7. EC2
 
-1. Launch an Ubuntu Server instance with a key pair.
-2. Security group: port 22 from your IP only, port 80 from anywhere.
-3. Allocate and associate an Elastic IP. Check the cost.
-4. Install nginx:
+The server is managed through AWS Systems Manager (SSM), so it has no SSH key and port 22 is closed. The site is deployed from a private S3 bucket.
+
+1. Deploy bucket `smartvent-web-deploy-377644133079`: private, all public access blocked.
+2. IAM role and instance profile `SmartVentWebServerRole`: `AmazonSSMManagedInstanceCore` plus `s3:GetObject` on the deploy bucket.
+3. Security group `smartvent-web`: port 80 from anywhere, nothing else.
+4. Launch Amazon Linux 2023 (`t3.micro`, IMDSv2 required, encrypted 8 GB gp3) with tag `Name=smartvent-web` and [tools/ec2-user-data.sh](../tools/ec2-user-data.sh) as user data. On first boot it installs nginx with security headers, installs `/usr/local/bin/smartvent-deploy`, and deploys the site from the bucket.
+5. Allocate and associate an Elastic IP.
+
+Built: instance `i-05c850fa38933ec9e`, Elastic IP **16.58.139.138**, site at http://16.58.139.138/. `http://16.58.139.138` is in the API's CORS origins.
+
+To redeploy after changing `web/`, run from the repository root in Git Bash:
 
 ```bash
-ssh -i key.pem ubuntu@ELASTIC_IP
-sudo apt update && sudo apt install -y nginx
+aws login --profile smartvent   # if the session has expired
+bash tools/deploy_web.sh
 ```
 
-5. Copy the site from your computer:
+The script zips `web/`, uploads it to the bucket and runs `smartvent-deploy` on the server through SSM Run Command. To get a shell on the server, use **Connect → Session Manager** in the EC2 console.
 
-```bash
-scp -i key.pem -r web/* ubuntu@ELASTIC_IP:/tmp/web/
-ssh -i key.pem ubuntu@ELASTIC_IP "sudo cp -r /tmp/web/* /var/www/html/"
-```
-
-Run `ssh -i key.pem ubuntu@ELASTIC_IP "mkdir -p /tmp/web"` before the first copy.
-
-6. Open `http://ELASTIC_IP`. Test registration and login early, since the page is served over plain HTTP.
+The site is plain HTTP. Cognito and the API are called over HTTPS, so passwords and tokens are not sent in clear text.
 
 ## 8. After deployment
 
 - Keep the server running through at least **December 18**.
-- Afterward, stop or delete what you no longer need and release the Elastic IP to avoid charges.
+- Afterward, stop or delete what you no longer need and release the Elastic IP to avoid charges. The server costs about $11/month while running (t3.micro about $7.50, public IPv4 address about $3.65, 8 GB disk about $0.65).
+- Deactivate and delete the gateway certificate, and delete the deploy bucket.
 
 ## Verify
 
