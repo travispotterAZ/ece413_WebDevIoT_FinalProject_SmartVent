@@ -54,11 +54,25 @@
 
       <section class="card">
         <h2>Firmware</h2>
-        <!-- TODO (teammate): list the libraries used in the node and gateway
-             firmware, with links. For example the BLE stack, the SHT31 driver,
-             and the MQTT/TLS client on the ESP32-S3. -->
+        <h3>nRF52840 nodes</h3>
         <ul class="ref-list">
-          <li class="todo">To be added: libraries used in the nRF52840 node and ESP32-S3 gateway firmware.</li>
+          <li><a href="https://github.com/adafruit/Adafruit_nRF52_Arduino">Adafruit nRF52 Arduino core</a>
+              and its Bluefruit library: BLE advertising and the <code>BLEUart</code> service that carries readings and commands.</li>
+          <li><a href="https://github.com/adafruit/Adafruit_TinyUSB_Arduino">Adafruit TinyUSB</a>: USB serial for debug output.</li>
+          <li><a href="https://docs.arduino.cc/language-reference/en/functions/communication/wire/">Arduino Wire (I²C)</a>:
+              talks to the SHT31 directly; there is no separate SHT31 driver library.</li>
+          <li><a href="https://sensirion.com/products/catalog/SHT31-DIS-B">Sensirion SHT31 datasheet</a>:
+              measurement command, conversion formulas and the CRC-8 check used by the node.</li>
+        </ul>
+        <h3>ESP32-S3 gateway</h3>
+        <ul class="ref-list">
+          <li><a href="https://github.com/espressif/arduino-esp32">Arduino core for ESP32</a> (Espressif):
+              BLE client (<code>BLEDevice</code>, <code>BLEScan</code>), Wi-Fi, <code>WiFiClientSecure</code> for TLS,
+              and <code>configTime</code> for NTP time.</li>
+          <li><a href="https://github.com/knolleary/pubsubclient">PubSubClient</a> (Nick O'Leary): MQTT client for AWS IoT Core.</li>
+          <li><a href="https://github.com/DaveGamble/cJSON">cJSON</a>, included with the ESP32 core: parses commands from AWS IoT Core.</li>
+          <li><a href="https://docs.nordicsemi.com/bundle/ncs-latest/page/nrf/libraries/bluetooth/services/nus.html">Nordic UART Service (NUS)</a>:
+              the BLE service UUIDs the node and gateway share.</li>
         </ul>
       </section>
 
