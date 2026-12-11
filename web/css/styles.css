@@ -606,12 +606,9 @@ code {
   color: var(--color-error);
 }
 
-.history summary {
-  cursor: pointer;
-  min-height: var(--tap);
-  display: flex;
-  align-items: center;
-  font-weight: 600;
+.history h4 {
+  margin: 1rem 0 0.5rem;
+  font-size: 1rem;
 }
 
 .table-wrap {
