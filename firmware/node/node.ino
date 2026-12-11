@@ -9,7 +9,7 @@ const uint8_t VCC_CONTROL_PIN = 25;  // P0.13: switched sensor power
 const uint8_t SDA_PIN = 11;          // P0.06: pad 006
 const uint8_t SCL_PIN = 12;          // P0.08: pad 008
 const uint8_t LED_PIN = 29;  // Feather nRF52840 Express Arduino index for physical pad 017.
-const char NODE_ID[] = "R1";  // Change to "R2" before flashing the second board.
+const char NODE_ID[] = "R2";  // Change to "R2" before flashing the second board.
 float thresholdC = 25.0f;
 float temperatureC, humidity;
 bool haveReading = false;
@@ -18,6 +18,12 @@ enum Vent { CLOSED, OPEN, HALF_OPEN };
 Vent vent = CLOSED;
 uint32_t lastSample;
 bool reportDue = false;
+// PING flashes the LED three times: six 200 ms steps alternating on and off.
+const uint32_t PING_STEP_MS = 200;
+const uint32_t PING_STEPS = 6;
+bool pinging = false;
+uint32_t pingStart;
+uint32_t pingStepShown;  // last step written to the LED, so each step is written once
 
 BLEUart bleuart;
 
@@ -68,6 +74,7 @@ void applyAutomaticRule() {
 }
 
 void driveLed() {
+  if (pinging) return;  // updatePing() owns the LED until the flashes finish.
   uint8_t duty = 0;
   if (vent == OPEN) duty = 255;
   if (vent == HALF_OPEN) duty = 64;  // 25% duty gives a visibly dim, steady LED.
@@ -98,6 +105,8 @@ void reportStatus() {
 void handleCommand(char *line) {
   if (strncmp(line, NODE_ID, 2) != 0 || line[2] != ' ') return;
   const char *cmd = line + 3;
+  Serial.print("Command received: ");  // shows each command in the Serial Monitor
+  Serial.println(cmd);
   if (strcmp(cmd, "AUTO") == 0) {
     automatic = true;
   } else if (strncmp(cmd, "SET ", 4) == 0) {
@@ -111,12 +120,36 @@ void handleCommand(char *line) {
     if (strcmp(cmd, "OPEN") == 0) vent = OPEN;
     else if (strcmp(cmd, "CLOSE") == 0) vent = CLOSED;
     else vent = HALF_OPEN;
-  } else if (strcmp(cmd, "PING") != 0) {
+  } else if (strcmp(cmd, "PING") == 0) {
+    pinging = true;  // flash without blocking; see updatePing()
+    pingStart = millis();
+    pingStepShown = PING_STEPS;  // no step shown yet
+  } else {
     return;
   }
   applyAutomaticRule();
   driveLed();
   reportDue = true;
+}
+
+// Flash the LED for a PING, then restore the vent's normal brightness.
+// Runs every loop so sampling, BLE and commands keep working while it flashes.
+// The LED is written only when the step changes: each analogWrite restarts
+// the nRF52's hardware PWM, so writing it every loop (every ~5 ms) is avoided.
+void updatePing() {
+  if (!pinging) return;
+  const uint32_t step = (millis() - pingStart) / PING_STEP_MS;
+  if (step >= PING_STEPS) {
+    pinging = false;
+    Serial.println("Ping done");
+    driveLed();
+    return;
+  }
+  if (step == pingStepShown) return;
+  pingStepShown = step;
+  const bool on = (step % 2 == 0);
+  analogWrite(LED_PIN, on ? 255 : 0);
+  Serial.println(on ? "Ping flash: LED on" : "Ping flash: LED off");
 }
 
 void pollCommands() {
@@ -163,6 +196,7 @@ void setup() {
 
 void loop() {
   pollCommands();
+  updatePing();
   if (millis() - lastSample >= 2000) {
     lastSample = millis();
     haveReading = readSHT31(temperatureC, humidity);
