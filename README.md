@@ -23,6 +23,13 @@ SmartVent monitors temperature and humidity in two rooms and opens or closes eac
 | Pitch video (5 min max) | TODO |
 | Demonstration video (20 min max) | TODO |
 
+### Login for grading
+
+Log in at http://16.58.139.138/login.html with:
+
+- Email: `travispotter@arizona.edu`
+- Password: `Ece413Final`
+
 **Test account:** submitted with the D2L submission, not stored in this repository.
 
 ## Hardware connectivity
@@ -157,10 +164,6 @@ README.md
 ## AI tool use
 
 AI was used to guide us while designing the project architecture, to write code, and to deploy to AWS. All AI-generated code was reviewed and tested on the real hardware and the live AWS system.
-
-- [Claude Code](https://claude.com/claude-code) (Anthropic, Claude Opus 5.5): architecture planning; the Lambda functions, web app and gateway simulator; node firmware changes (Ping LED flash, command logging); automated tests; documentation drafts.
-- [ChatGPT](https://chatgpt.com/) (OpenAI): design guidance and help writing code.
-- [AWS MCP Server](https://docs.aws.amazon.com/aws-mcp/latest/userguide/what-is-mcp-server.html): let Claude Code create, configure and check the AWS resources (IoT Core, DynamoDB, Lambda, API Gateway, Cognito, EC2).
 
 ## References
 

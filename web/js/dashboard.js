@@ -17,7 +17,8 @@ import {
 const POLL_INTERVAL_MS = 3000; // how often readings are refreshed
 const OFFLINE_AFTER_MS = 30000; // no reading for this long = node offline
 const CONFIRM_TIMEOUT_MS = 15000; // how long to wait for the device to confirm
-const HISTORY_ROWS = 10;
+const HISTORY_ROWS = 10; // readings fetched per poll (also used to confirm commands)
+const HISTORY_SHOWN = 5; // rows shown in the Recent readings table
 const NODE_ID_PATTERN = /^[A-Za-z0-9_-]{1,32}$/;
 
 const LABELS = {
@@ -170,11 +171,11 @@ function buildCard(node) {
   const cardError = make("p", "message message-error");
 
   // Recent history
-  const history = make("details", "history");
-  history.append(make("summary", null, "Recent readings"));
+  const history = make("section", "history");
+  history.append(make("h4", null, "Recent readings"));
   const table = make("table");
   const head = make("tr");
-  for (const h of ["Time", "Temp", "Humidity", "Mode", "Vent"]) head.append(make("th", null, h));
+  for (const h of ["Time", "Temp", "Humidity", "Vent", "Mode"]) head.append(make("th", null, h));
   const thead = make("thead");
   thead.append(head);
   const tbody = make("tbody");
@@ -249,14 +250,14 @@ function renderNode(node) {
   }
 
   // History table
-  const rows = n.readings.slice(0, HISTORY_ROWS).map((r) => {
+  const rows = n.readings.slice(0, HISTORY_SHOWN).map((r) => {
     const tr = make("tr");
     tr.append(
       make("td", null, formatTime(r.recorded_at)),
       make("td", null, formatNumber(r.temperature_c, "°C")),
       make("td", null, formatNumber(r.humidity_pct, "%")),
-      make("td", null, LABELS.mode[r.mode] ?? r.mode ?? "—"),
-      make("td", null, LABELS.vent[r.vent] ?? r.vent ?? "—")
+      make("td", null, LABELS.vent[r.vent] ?? r.vent ?? "—"),
+      make("td", null, LABELS.mode[r.mode] ?? r.mode ?? "—")
     );
     return tr;
   });
