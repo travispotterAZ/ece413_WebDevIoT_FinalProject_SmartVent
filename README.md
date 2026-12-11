@@ -12,7 +12,7 @@ SmartVent monitors temperature and humidity in two rooms and opens or closes eac
 | BLE link, Wi-Fi, command relay | Josh Dokken | Works with R1 (see below), R2 not yet tested |
 | AWS backend | Andrew Kostick | Done: IoT Core, IoT rule, DynamoDB, Lambda |
 | API Gateway and Cognito login | Travis Potter | Done |
-| Web application | Travis Potter | Done, except the firmware libraries on the References page (TODO) |
+| Web application | Travis Potter | Done |
 | EC2 deployment | Travis Potter | Done: http://16.58.139.138/ |
 
 ## Links
