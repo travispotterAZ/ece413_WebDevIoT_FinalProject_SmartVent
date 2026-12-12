@@ -51,13 +51,16 @@ Each function sits behind an API Gateway HTTP API route protected by a Cognito J
 | `tools/gateway_simulator.py` | Stands in for the gateway and both nodes. Connects to AWS IoT Core with the gateway's certificate and topics, publishes statuses and answers commands with the same automatic rule as the firmware. Used to build and test the cloud and web app before the hardware was ready. |
 | `tools/deploy_web.sh` | Deploys `web/`: zips it, uploads it to the private S3 deploy bucket, and tells the EC2 server through AWS Systems Manager to install it. |
 | `tools/ec2-user-data.sh` | First-boot setup for the EC2 web server: installs nginx with security headers and the `smartvent-deploy` script used by `deploy_web.sh`. |
+| `tools/build_report.py` | Builds the PDF report `docs/SmartVent_Report.pdf` from `docs/report/REPORT.md`. Run `uv run --with reportlab python tools/build_report.py`. |
 
 ## Documentation and configuration
 
 | File | Purpose |
 |---|---|
 | `README.md` | Project overview, links, login for grading, architecture, message format, API, tests, setup, team, lessons, challenges, AI use and references. |
-| `docs/AWS_DEPLOYMENT.md` | Step-by-step AWS setup: IoT Core, DynamoDB, IoT rule, Cognito, Lambda, API Gateway and EC2. |
+| `docs/SmartVent_Report.pdf` | The project report: implementation, file descriptions, results, lessons learned, challenges, team contributions and references. |
+| `docs/report/REPORT.md` | Source text of the PDF report. Edit this, then rebuild the PDF. |
+| `docs/AWS_DEPLOYMENT.md` | Description of every AWS component (IoT Core, IoT rule, DynamoDB, Cognito, Lambda, API Gateway, EC2 and S3) and how they work together. |
 | `docs/WEB_PLAN.md` | Web application design: pages, authentication, dashboard behaviour, command confirmation, errors and test checklist. |
 | `docs/FILE_DESCRIPTIONS.md` | This file. |
 | `.gitignore` | Keeps secrets (`secrets.h`, certificates, keys, `.env`) and `node_modules/` out of the repository. |

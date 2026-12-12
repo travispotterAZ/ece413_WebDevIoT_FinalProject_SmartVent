@@ -9,6 +9,7 @@ SmartVent monitors temperature and humidity in two rooms and opens or closes eac
 | Item | Link |
 |---|---|
 | Web application | http://16.58.139.138/ |
+| Project report (PDF) | [docs/SmartVent_Report.pdf](docs/SmartVent_Report.pdf) |
 | Pitch video (5 min max) | TODO |
 | Demonstration video (20 min max) | TODO |
 
@@ -141,15 +142,15 @@ firmware/node/       nRF52840 sketch
 firmware/gateway/    ESP32-S3 sketch and secrets.example.h
 lambda/              Lambda functions: devices/, get-readings/, send-command/
 web/                 HTML, CSS, JavaScript
-tools/               gateway simulator and EC2 deployment scripts
-docs/                AWS setup, web app plan, file descriptions
+tools/               gateway simulator, EC2 deployment scripts, report builder
+docs/                project report (PDF and source), AWS components, web app plan, file descriptions
 ```
 
 See [docs/FILE_DESCRIPTIONS.md](docs/FILE_DESCRIPTIONS.md) for what each file does.
 
 ## Setup
 
-1. Set up AWS using [docs/AWS_DEPLOYMENT.md](docs/AWS_DEPLOYMENT.md).
+1. Create the AWS components described in [docs/AWS_DEPLOYMENT.md](docs/AWS_DEPLOYMENT.md).
 2. Copy `firmware/gateway/secrets.example.h` to `secrets.h`, fill it in, and flash the gateway.
 3. Flash each node with its own node ID (`R1` or `R2`).
 4. Fill in `web/js/config.js` and deploy the web app from Git Bash with `bash tools/deploy_web.sh`.
