@@ -61,20 +61,30 @@ Both nodes run the same firmware (`firmware/node/node.ino`). The only difference
 
 ### 2.3 Circuits
 
-Both nodes are wired the same way on a breadboard. The gateway needs no external parts; it is powered over USB and uses its built-in BLE and Wi-Fi radios.
+Each sensor node is an nRF52840 development board with an SHT31 temperature and humidity sensor and one LED, wired the same way on a breadboard. The gateway is an ESP32-S3 development board; it needs no external parts, is powered over USB and uses its built-in BLE and Wi-Fi radios.
+
+| Part | Quantity | Used for |
+|---|---|---|
+| nRF52840 development board | 2 | Sensor nodes R1 and R2 |
+| ESP32-S3 development board | 1 | Gateway |
+| SHT31 temperature and humidity sensor | 2 | One per node, on I2C |
+| LED | 2 | Vent position, one per node |
+| 1 kΩ resistor | 2 | LED current limiting, one per node |
+
+Wiring for each node:
 
 | Connection | nRF52840 pin | Notes |
 |---|---|---|
-| SHT31 VIN | Switched VCC (enabled by P0.13) | [[TODO: confirm sensor power pin]] The firmware turns sensor power on at startup |
+| SHT31 VIN | Switched VCC (enabled by P0.13) | The firmware turns sensor power on at startup |
 | SHT31 GND | GND | |
-| SHT31 SDA | P0.06 (pad 006) | I2C data |
+| SHT31 SDA | P0.06 (pad 006) | I2C data, sensor address 0x44 |
 | SHT31 SCL | P0.08 (pad 008) | I2C clock |
-| Vent LED anode | Pad 017 through a series resistor | [[TODO: resistor value]] PWM output |
+| Vent LED anode | Pad 017 through a 1 kΩ resistor | PWM output: off, 25% or full brightness |
 | Vent LED cathode | GND | |
 
-Board: [[TODO: exact nRF52840 board model]]
+With a 3.3 V output, the 1 kΩ resistor limits the LED current to about 1.5 mA for the red LED, and less for the blue one. That is bright enough to show the vent position and well within the pin's limits.
 
-[[TODO: add a wiring photo or diagram of one node]]
+![Figure 1. Wiring of one sensor node: SHT31 on I2C (SDA on pad 006, SCL on pad 008) and the vent LED on pad 017 through a 1 kΩ resistor.](images/node-wiring-diagram.jpg)
 
 ### 2.4 ESP32-S3 gateway
 
@@ -248,15 +258,21 @@ All tests were run with both nodes, the gateway, the live AWS system and the AWS
 
 ### 4.2 Screenshots and recorded readings
 
-[[TODO: dashboard showing both nodes online with readings]]
+![Figure 2. The complete hardware: the two nRF52840 sensor nodes, each with an SHT31 sensor and vent LED (top and middle), and the ESP32-S3 gateway with its external antenna (bottom).](images/image_of_full_system.jpg)
 
-[[TODO: R1 in manual mode (vent open) while R2 stays in automatic mode, showing a device-specific command]]
+**Manual control and device-specific commands.** In Figure 3 both nodes are online. Pressing **Open** on R1 switched only R1 to manual mode with its vent open, confirmed by the device at 2:21:29 PM. R2 stayed in automatic mode with its vent closed. R1's recent readings show the exact moment of the change: Closed and Automatic at 2:21:27, then Open and Manual from the next report.
 
-[[TODO: automatic mode opening the vent when the temperature passes the threshold]]
+![Figure 3. Dashboard with both nodes online: R1 in manual mode with its vent opened by command, while R2 stays in automatic mode.](images/both-online-one_open-one_auto.png)
 
-[[TODO: DynamoDB SmartVentReadings items from both nodes, or the MQTT test client showing both status topics]]
+**Automatic control.** In Figure 4 both nodes are back in automatic mode. R1's threshold was set to 21.0 °C, confirmed by the device. Its temperature of 23.1 °C is above that, so R1 opened its vent by itself. R2's threshold was set back to 25.0 °C; at 23.1 °C it is below the threshold, so R2 closed its vent on its own. R2's readings show the switch from Open to Closed at 2:23:19, right after the new threshold took effect.
 
-[[TODO: photo of the two nodes and the gateway]]
+![Figure 4. Automatic control on both nodes: R1 (threshold 21 °C) opened its vent at 23.1 °C, and R2 (threshold 25 °C) closed its vent.](images/both_online_auto-one_auto_open-one_auto_closed.png)
+
+**Recorded readings in DynamoDB.** Figures 5 and 6 show the `SmartVentReadings` table queried for each node at about 2:39 PM on December 14, newest first. Every status message is stored as its own item with the node ID, the arrival time `recorded_at` (milliseconds), temperature, humidity, mode, threshold and vent state. A new reading arrives about every 2 seconds per node. Both nodes are in automatic mode at about the same temperature, but with different thresholds: R1 (threshold 21 °C) is at about 22.5 °C, so its vent is OPEN, while R2 (threshold 25 °C) is at about 22.3 °C, so its vent is CLOSED. Each node follows its own setting.
+
+![Figure 5. Stored readings for R1 in DynamoDB: automatic mode, threshold 21 °C, vent OPEN.](images/dynamodb-readings-R1.png)
+
+![Figure 6. Stored readings for R2 in DynamoDB: automatic mode, threshold 25 °C, vent CLOSED.](images/dynamodb-readings-R2.png)
 
 ## 5. Lessons learned
 

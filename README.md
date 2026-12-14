@@ -54,7 +54,21 @@ nRF52840 node R2 --BLE--/        ^                           ^                  
 - 1 ESP32-S3 gateway
 - 2 SHT31 temperature and humidity sensors, one on each node
 - Vent output on each node: an LED that shows the vent state (off = closed, dimmed with PWM = half open, full brightness = open)
-- Breadboard, jumper wires, resistors, USB data cables, power supplies
+- 2 x 1 kΩ resistors, one in series with each LED
+- Breadboard, jumper wires, USB data cables, power supplies
+
+Wiring for each node:
+
+| Connection | nRF52840 pin | Notes |
+|---|---|---|
+| SHT31 VIN | Switched VCC (enabled by P0.13) | The firmware turns sensor power on at startup |
+| SHT31 GND | GND | |
+| SHT31 SDA | P0.06 (pad 006) | I2C data, sensor address 0x44 |
+| SHT31 SCL | P0.08 (pad 008) | I2C clock |
+| Vent LED anode | Pad 017 through a 1 kΩ resistor | PWM output: off, 25% or full brightness |
+| Vent LED cathode | GND | |
+
+The ESP32-S3 gateway needs no external parts. It is powered over USB and uses its built-in BLE and Wi-Fi.
 
 ## Automatic and manual control
 
