@@ -213,6 +213,7 @@ AI was used to guide us while designing the project architecture, to write code,
 - [Claude Code](https://claude.com/claude-code) (Anthropic): system architecture and user interface design.
 - [AWS MCP Server](https://docs.aws.amazon.com/aws-mcp/latest/userguide/what-is-mcp-server.html): looking up AWS documentation and checking the configuration of our AWS resources during setup.
 - [ChatGPT](https://chatgpt.com/) (OpenAI): debugging the firmware and the BLE, Wi-Fi and MQTT connections.
+- [NotebookLM](https://notebooklm.google.com/) (Google): generating the pitch video from our report and script.
 
 ## References
 
