@@ -10,8 +10,8 @@ SmartVent monitors temperature and humidity in two rooms and opens or closes eac
 |---|---|
 | Web application | http://16.58.139.138/ |
 | Project report (PDF) | [docs/SmartVent_Report.pdf](docs/SmartVent_Report.pdf) |
-| Pitch video (5 min max) | TODO |
-| Demonstration video (20 min max) | TODO |
+| Pitch video (5 min max) | https://youtu.be/Pt_3q3Rfa_g |
+| Demonstration video (20 min max) | https://youtu.be/4JPZ3U1D4T0 |
 
 ### Login for grading
 
@@ -183,9 +183,8 @@ See [docs/FILE_DESCRIPTIONS.md](docs/FILE_DESCRIPTIONS.md) for what each file do
 |---|---|---|---|---|
 | Hardware | 0% | 100% | 0% | 100% |
 | Firmware | 0% | 100% | 0% | 100% |
-| Front end | 100% | 0% | 0% | 100% |
 | Cloud backend | 50% | 0% | 50% | 100% |
-| Web application | 50% | 0% | 50% | 100% |
+| Web application | 75% | 0% | 25% | 100% |
 | Documentation | 33⅓% | 33⅓% | 33⅓% | 100% |
 | Demonstrations | 33⅓% | 33⅓% | 33⅓% | 100% |
 

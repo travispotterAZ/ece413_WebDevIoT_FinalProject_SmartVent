@@ -43,7 +43,7 @@ web/
   favicon.svg         Site icon
 ```
 
-Status (12/8): layout, navigation, register, login, logout and the full dashboard are built and browser-tested against the live API with `tools/gateway_simulator.py` standing in for the hardware. The home page (project, hardware, automatic rule, architecture diagram, data and command paths, team) and the references page are also built. Still to fill in: the teammate's name and contributions on the home page, and the firmware libraries and the teammate's AI tool use on the references page (marked TODO in the HTML).
+Status (12/14): all pages are complete. Layout, navigation, register, login, logout and the full dashboard were browser-tested against the live API, first with `tools/gateway_simulator.py` standing in for the hardware and then with both real nodes and the gateway. The home page (project, hardware, automatic rule, architecture diagram, data and command paths, team members and their contributions) and the references page (libraries, services, firmware libraries and AI tool use) are filled in.
 
 Every page loads `config.js`, `auth.js` and `nav.js`, and has the same navigation bar: Home, Dashboard, References, then Log in / Register or Log out.
 

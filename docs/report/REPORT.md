@@ -9,8 +9,8 @@ Team: Travis Potter, Josh Dokken, Andrew Kostick
 | Web application | http://16.58.139.138/ |
 | Login for grading | Email `travispotter@arizona.edu`, password `Ece413Final` |
 | Source code | https://github.com/travispotterAZ/ece413_WebDevIoT_FinalProject_SmartVent |
-| Pitch video | [[TODO: add link]] |
-| Demonstration video | [[TODO: add link]] |
+| Pitch video | https://youtu.be/Pt_3q3Rfa_g |
+| Demonstration video | https://youtu.be/4JPZ3U1D4T0 |
 
 <!-- toc -->
 
@@ -303,9 +303,8 @@ All tests were run with both nodes, the gateway, the live AWS system and the AWS
 |---|---|---|---|---|
 | Hardware | 0% | 100% | 0% | 100% |
 | Firmware | 0% | 100% | 0% | 100% |
-| Front end | 100% | 0% | 0% | 100% |
 | Cloud backend | 50% | 0% | 50% | 100% |
-| Web application | 50% | 0% | 50% | 100% |
+| Web application | 75% | 0% | 25% | 100% |
 | Documentation | 33 1/3% | 33 1/3% | 33 1/3% | 100% |
 | Demonstrations | 33 1/3% | 33 1/3% | 33 1/3% | 100% |
 
