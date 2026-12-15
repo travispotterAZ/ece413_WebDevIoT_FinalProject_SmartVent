@@ -17,3 +17,6 @@ build/
 .idea/
 .DS_Store
 Thumbs.db
+
+# Videos are hosted on YouTube (links in README.md)
+*.mp4
