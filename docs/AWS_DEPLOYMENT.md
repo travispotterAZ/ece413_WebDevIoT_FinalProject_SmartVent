@@ -14,7 +14,6 @@ Browser --HTTPS--> API Gateway (JWT check) --> Lambda functions <--> DynamoDB (S
    |
    +-- web pages <---- EC2 (nginx) <-- S3 deploy bucket
 ```
-
 | Component | Name | Role in the system |
 |---|---|---|
 | AWS IoT Core | Thing `smartvent-gateway` | MQTT broker the gateway connects to |
